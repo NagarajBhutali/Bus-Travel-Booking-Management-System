@@ -1,0 +1,41 @@
+body {
+    background: #f3f5f9;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+
+.app-navbar {
+    background: linear-gradient(90deg, #0d3b66, #145da0);
+}
+
+.stat-card {
+    border: none;
+    border-left: 4px solid #145da0;
+}
+
+.card {
+    border-radius: 0.75rem;
+}
+
+.card-header:first-child {
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.table td, .table th {
+    white-space: nowrap;
+}
+
+.route-arrow {
+    color: #6c757d;
+    margin: 0 0.35rem;
+}
+
+.badge-seat {
+    background: #e7f0fb;
+    color: #0d3b66;
+    font-weight: 600;
+    min-width: 2.2rem;
+}
+
+.nav-pills .nav-link.active {
+    background-color: #145da0;
+}
