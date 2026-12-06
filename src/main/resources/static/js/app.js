@@ -106,6 +106,9 @@ function clientValidate(dto) {
     for (const [k, label] of Object.entries(req)) {
         if (!dto[k]) { setFieldError(k, `${label} is required`); ok = false; }
     }
+    if (dto.passengerName && !/^[A-Za-z ]+$/.test(dto.passengerName)) {
+        setFieldError("passengerName", "Name can contain only letters (A-Z, a-z)"); ok = false;
+    }
     if (dto.source && dto.destination && dto.source.toLowerCase() === dto.destination.toLowerCase()) {
         setFieldError("destination", "Source and destination cannot be the same"); ok = false;
     }
@@ -120,6 +123,29 @@ function clientValidate(dto) {
     }
     return ok;
 }
+
+// ---- Name fields: only letters (a-z, A-Z) and spaces are allowed, enforced while typing ----
+const NAME_ALLOWED = /^[A-Za-z ]*$/;
+const NAME_STRIP = /[^A-Za-z ]/g;
+
+function restrictToLetters(input) {
+    // Blocks the keystroke / paste / drop before it reaches the field
+    input.addEventListener("beforeinput", e => {
+        if (e.data && !NAME_ALLOWED.test(e.data)) e.preventDefault();
+    });
+    // Safety net (older browsers, autofill, IME): strip anything that slipped through
+    input.addEventListener("input", () => {
+        if (!NAME_ALLOWED.test(input.value)) input.value = input.value.replace(NAME_STRIP, "");
+    });
+    input.addEventListener("paste", e => {
+        e.preventDefault();
+        const text = (e.clipboardData || window.clipboardData).getData("text").replace(NAME_STRIP, "");
+        input.setRangeText(text, input.selectionStart, input.selectionEnd, "end");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+}
+restrictToLetters(document.getElementById("passengerName"));
+restrictToLetters(document.getElementById("rPassenger"));
 
 function openForm(ticket = null) {
     els.form.reset();

@@ -87,11 +87,11 @@ class BusBookingApiTests {
         // updating a booking with its own seat -> OK
         int id = create(json("D", "BUS1", "X", "Y", future, 8, "100"));
         mvc.perform(put(API + "/" + id).contentType(MediaType.APPLICATION_JSON)
-                        .content(json("D2", "BUS1", "X", "Y", future, 8, "120")))
+                        .content(json("Dee", "BUS1", "X", "Y", future, 8, "120")))
                 .andExpect(status().isOk());
         // moving it onto a taken seat -> conflict
         mvc.perform(put(API + "/" + id).contentType(MediaType.APPLICATION_JSON)
-                        .content(json("D2", "BUS1", "X", "Y", future, 7, "120")))
+                        .content(json("Dee", "BUS1", "X", "Y", future, 7, "120")))
                 .andExpect(status().isConflict());
     }
 
