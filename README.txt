@@ -2,6 +2,7 @@ BUS TRAVEL BOOKING MANAGEMENT SYSTEM  (Spring Boot 3 + MySQL + HTML/Bootstrap/JS
 ================================================================================
 
 1. DATABASE (MySQL Workbench)
+
    - Open database/schema.sql in MySQL Workbench and run it (lightning icon).
      This creates bus_booking_db, the BusBookings table and 4 sample tickets.
    - (Optional) If you skip this, Spring Boot will create the DB and table itself.
