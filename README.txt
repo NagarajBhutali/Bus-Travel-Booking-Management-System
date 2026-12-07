@@ -63,3 +63,9 @@ BUS TRAVEL BOOKING MANAGEMENT SYSTEM  (Spring Boot 3 + MySQL + HTML/Bootstrap/JS
 8. TESTS
    src/test/.../BusBookingApiTests.java runs every endpoint and rule against an
    in-memory H2 database (no MySQL needed): Right-click > Run As > JUnit Test, or mvn test.
+
+=================================================================================================================================
+
+Screenshot:
+
+https://github.com/NagarajBhutali/Bus-Travel-Booking-Management-System/blob/master/Screenshot%202026-12-07%20093213.png
